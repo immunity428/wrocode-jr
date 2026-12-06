@@ -1,0 +1,730 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>WRO Coder Jr.</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Dela+Gothic+One&family=M+PLUS+1+Code:wght@400;600&display=swap">
+<style>
+/* Layout: competition-mat ground; problem list on the left like a contest task list, statement and workbench side by side on wide screens. Section colors = mission-zone tiles. */
+:root {
+  --bg: #f3f4ef;
+  --grid: rgba(23, 25, 28, .045);
+  --panel: #ffffff;
+  --ink: #17191c;
+  --muted: #5b6168;
+  --rule: #dadcd5;
+  --code-bg: #eff1ec;
+  --accent: #2149bf;
+  --accent-ink: #ffffff;
+  --ac: #17824a; --ac-bg: #e2f3e9;
+  --wa: #b86e00; --wa-bg: #fbefd9;
+  --re: #8d3bb3; --re-bg: #f3e6fa;
+  --tle: #bf3328; --tle-bg: #fbe5e2;
+  --skip: #8a9097; --skip-bg: #eceee9;
+  --sA: #2b2f36; --sB: #d0342c; --sC: #2463d6; --sD: #1d8f4f; --sE: #c08f00; --sF: #7a45c7;
+  --f-display: "Dela Gothic One", "BIZ UDPGothic", "Hiragino Sans", sans-serif;
+  --f-body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  --f-code: "M PLUS 1 Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111315; --grid: rgba(232, 234, 230, .035); --panel: #1a1d20; --ink: #e8eae6; --muted: #9aa0a6;
+    --rule: #2d3136; --code-bg: #15181b; --accent: #7896ff; --accent-ink: #0d1020;
+    --ac: #45c27b; --ac-bg: #173326; --wa: #f0a43a; --wa-bg: #36280f; --re: #c98be6; --re-bg: #2e1d38;
+    --tle: #ef6a5f; --tle-bg: #3a1c19; --skip: #8a9097; --skip-bg: #23272b;
+    --sA: #c9ccd1; --sB: #ff6b5f; --sC: #6a9bff; --sD: #4cc985; --sE: #f2c94c; --sF: #b08cf0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111315; --grid: rgba(232, 234, 230, .035); --panel: #1a1d20; --ink: #e8eae6; --muted: #9aa0a6;
+  --rule: #2d3136; --code-bg: #15181b; --accent: #7896ff; --accent-ink: #0d1020;
+  --ac: #45c27b; --ac-bg: #173326; --wa: #f0a43a; --wa-bg: #36280f; --re: #c98be6; --re-bg: #2e1d38;
+  --tle: #ef6a5f; --tle-bg: #3a1c19; --skip: #8a9097; --skip-bg: #23272b;
+  --sA: #c9ccd1; --sB: #ff6b5f; --sC: #6a9bff; --sD: #4cc985; --sE: #f2c94c; --sF: #b08cf0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.75;
+}
+code, pre, textarea, .mono { font-family: var(--f-code); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* header */
+.top { border-bottom: 1px solid var(--rule); background: var(--panel); }
+.top-in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-block: 14px; max-width: 1680px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand h1 { font-family: var(--f-display); font-weight: 400; font-size: 26px; line-height: 1; margin: 0; letter-spacing: .01em; }
+.tiles { display: grid; grid-template-columns: repeat(3, 9px); grid-template-rows: repeat(2, 9px); gap: 2px; }
+.tiles i { display: block; border-radius: 1px; }
+.brand p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.meta { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 13px; }
+.score { display: flex; align-items: baseline; gap: 6px; }
+.score b { font-family: var(--f-display); font-weight: 400; font-size: 20px; font-variant-numeric: tabular-nums; }
+.score span { color: var(--muted); }
+.engine { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 999px; color: var(--muted); white-space: nowrap; }
+.engine i { width: 8px; height: 8px; border-radius: 50%; background: var(--skip); }
+.engine[data-s="loading"] i { background: var(--wa); animation: pulse 1.2s infinite; }
+.engine[data-s="ready"] i { background: var(--ac); }
+.engine[data-s="fail"] i { background: var(--tle); }
+@keyframes pulse { 50% { opacity: .3; } }
+
+/* app grid */
+.app { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; max-width: 1680px; margin: 0 auto; padding-block: 20px 48px; align-items: start; }
+nav.list { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 24px); overflow-y: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 0 10px; }
+.sec-h { display: flex; align-items: center; gap: 8px; padding: 12px 14px 4px; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.sec-h i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.p-link { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; padding: 6px 14px; border: 0; background: none; text-align: left; cursor: pointer; font-size: 14px; line-height: 1.4; }
+.p-link:hover { background: var(--code-bg); }
+.p-link[aria-current="true"] { background: var(--code-bg); box-shadow: inset 3px 0 0 var(--accent); }
+.p-link .pid { font-family: var(--f-code); font-weight: 600; font-size: 13px; color: var(--muted); }
+.p-link .pt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mobile-pick { display: none; }
+
+/* problem */
+.prob { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+@media (min-width: 1320px) { .prob { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .bench { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); } }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; min-width: 0; }
+.stmt { padding: 22px 26px 26px; }
+.p-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.p-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; height: 52px; padding: 0 8px; border-radius: 4px; color: var(--panel); font-family: var(--f-display); font-size: 22px; line-height: 1; }
+.p-head h2 { font-family: var(--f-display); font-weight: 400; font-size: 24px; line-height: 1.3; margin: 0; text-wrap: balance; }
+.p-sub { color: var(--muted); font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; margin-top: 2px; }
+.p-sub b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.stmt h3 { font-size: 14px; letter-spacing: .06em; margin: 26px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.stmt p, .stmt li { max-width: 68ch; }
+.stmt p { margin: 0 0 .8em; }
+.stmt ul, .stmt ol { padding-left: 1.4em; margin: 0 0 .8em; }
+.stmt code { background: var(--code-bg); padding: .08em .35em; border-radius: 3px; font-size: .92em; }
+.sig { display: block; background: var(--code-bg); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 14px; font-size: 14px; overflow-x: auto; white-space: pre; }
+.tbl { border-collapse: collapse; margin: 6px 0 12px; font-size: 14px; }
+.tbl th, .tbl td { border: 1px solid var(--rule); padding: 4px 12px; text-align: left; }
+.tbl th { background: var(--code-bg); font-weight: 700; }
+.tbl-wrap { overflow-x: auto; }
+.cons { list-style: none; padding: 0 !important; display: flex; flex-direction: column; gap: 2px; }
+.cons li { font-family: var(--f-code); font-size: 14px; }
+.cons li::before { content: "・"; color: var(--muted); }
+.samples { display: grid; gap: 10px; }
+.sample { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+.sample > div { min-width: 0; }
+.sample .lab { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .06em; padding: 6px 12px 0; }
+.sample pre { margin: 0; padding: 4px 12px 10px; font-size: 13.5px; white-space: pre-wrap; word-break: break-all; }
+.sample > div + div { border-left: 1px solid var(--rule); background: var(--code-bg); }
+details.fold { margin-top: 12px; border: 1px solid var(--rule); border-radius: 4px; }
+details.fold summary { cursor: pointer; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+details.fold > div { padding: 0 14px 12px; }
+details.fold pre { margin: 0; background: var(--code-bg); border-radius: 4px; padding: 10px 12px; font-size: 13px; overflow-x: auto; }
+.note { color: var(--muted); font-size: 12.5px; margin: 6px 0 0; }
+
+/* workbench */
+.bench { display: flex; flex-direction: column; overflow: hidden; }
+.bench-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+.bench-bar .lang { font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: .05em; margin-right: auto; }
+.btn { border: 1px solid var(--rule); background: var(--panel); border-radius: 4px; padding: 6px 14px; cursor: pointer; font-size: 14px; font-weight: 700; line-height: 1.4; }
+.btn:hover:not(:disabled) { background: var(--code-bg); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.08); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.small { font-size: 12.5px; padding: 4px 10px; font-weight: 400; }
+.editor { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); background: var(--code-bg); min-height: 320px; height: 46vh; max-height: 640px; }
+.gutter { margin: 0; padding: 12px 8px 12px 12px; text-align: right; color: var(--muted); opacity: .7; font-size: 14px; line-height: 1.6; overflow: hidden; user-select: none; font-variant-numeric: tabular-nums; border-right: 1px solid var(--rule); }
+textarea#code { width: 100%; height: 100%; resize: none; border: 0; outline: none; background: transparent; color: var(--ink); padding: 12px 14px; font-size: 14px; line-height: 1.6; tab-size: 4; white-space: pre; overflow: auto; }
+textarea#code:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.keys { font-size: 12px; color: var(--muted); padding: 6px 12px; border-top: 1px solid var(--rule); display: flex; gap: 6px 16px; flex-wrap: wrap; }
+kbd { font-family: var(--f-code); font-size: 11px; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; background: var(--panel); }
+
+.result { border-top: 1px solid var(--rule); padding: 14px 14px 16px; min-height: 80px; }
+.result .empty { color: var(--muted); font-size: 14px; margin: 0; }
+.verdict { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.verdict .big { font-family: var(--f-display); font-size: 22px; padding: 2px 14px; border-radius: 4px; line-height: 1.4; }
+.verdict .what { font-size: 14px; }
+.verdict .what small { display: block; color: var(--muted); font-size: 12px; }
+.pill { display: inline-block; font-family: var(--f-code); font-weight: 600; font-size: 12px; padding: 0 7px; border-radius: 3px; line-height: 1.7; min-width: 38px; text-align: center; }
+.s-AC { color: var(--ac); background: var(--ac-bg); }
+.s-WA { color: var(--wa); background: var(--wa-bg); }
+.s-RE { color: var(--re); background: var(--re-bg); }
+.s-TLE { color: var(--tle); background: var(--tle-bg); }
+.s-SKIP, .s-CE { color: var(--skip); background: var(--skip-bg); }
+.s-CE { color: var(--tle); background: var(--tle-bg); }
+.errbox { background: var(--tle-bg); color: var(--ink); border-radius: 4px; padding: 10px 12px; font-size: 13px; white-space: pre-wrap; margin: 0 0 8px; overflow-x: auto; }
+.cases-wrap { overflow-x: auto; max-height: 340px; overflow-y: auto; border: 1px solid var(--rule); border-radius: 4px; }
+table.cases { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 13px; }
+table.cases th { position: sticky; top: 0; background: var(--panel); text-align: left; font-size: 11.5px; color: var(--muted); font-weight: 700; padding: 6px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+table.cases td { padding: 5px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; font-family: var(--f-code); font-size: 12.5px; word-break: break-all; }
+table.cases td.nm { white-space: nowrap; color: var(--muted); }
+table.cases tr.bad td { background: var(--wa-bg); }
+table.cases tr.bad td.nm { color: var(--ink); }
+.hidden-args { color: var(--muted); font-family: var(--f-body); }
+.case-detail { white-space: pre-wrap; color: var(--muted); }
+.ref-box { margin-top: 12px; }
+.copied { color: var(--ac); font-size: 12px; }
+
+.fail-panel { background: var(--tle-bg); border-radius: 6px; padding: 12px 14px; font-size: 13.5px; margin: 12px 12px 0; }
+.fail-panel p { margin: 0 0 6px; }
+
+@media (max-width: 899px) {
+  .app { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-block: 14px 40px; }
+  nav.list { display: none; }
+  .mobile-pick { display: flex; gap: 8px; align-items: center; }
+  .mobile-pick select { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 4px; background: var(--panel); color: var(--ink); }
+  .stmt { padding: 18px 16px 20px; }
+  .meta { margin-left: 0; }
+  .editor { height: 52vh; }
+}
+@media (max-width: 520px) {
+  .sample { grid-template-columns: minmax(0, 1fr); }
+  .sample > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+}
+@media (prefers-reduced-motion: reduce) { .engine[data-s="loading"] i { animation: none; } }
+</style>
+
+<header class="top">
+  <div class="top-in wrap">
+    <div class="brand">
+      <div class="tiles" aria-hidden="true">
+        <i style="background:var(--sA)"></i><i style="background:var(--sB)"></i><i style="background:var(--sC)"></i>
+        <i style="background:var(--sD)"></i><i style="background:var(--sE)"></i><i style="background:var(--sF)"></i>
+      </div>
+      <div>
+        <h1>WRO Coder Jr.</h1>
+        <p>小学生のための WRO × Python 問題集</p>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="score"><b id="acCount">0</b><span id="acTotal">/ 24 問 AC</span></div>
+      <div class="score"><b id="ptCount">0</b><span>点</span></div>
+      <div class="engine" id="engine" data-s="loading" role="status"><i></i><span id="engineText">Python を準備中…</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="app wrap">
+  <nav class="list" id="nav" aria-label="問題一覧"></nav>
+  <main class="prob-col" style="display:flex;flex-direction:column;gap:14px;min-width:0">
+    <div class="mobile-pick"><label for="pick" style="font-size:13px;color:var(--muted);white-space:nowrap">問題</label><select id="pick"></select></div>
+    <div class="prob">
+      <article class="card stmt" id="stmt"></article>
+      <section class="card bench" aria-label="コードを書いて提出">
+        <div class="bench-bar">
+          <span class="lang">PYTHON 3</span>
+          <button class="btn small" id="btnReset" type="button">はじめの形に戻す</button>
+          <button class="btn" id="btnSample" type="button" disabled>サンプルで試す</button>
+          <button class="btn primary" id="btnSubmit" type="button" disabled>提出する</button>
+        </div>
+        <div id="failPanel" hidden></div>
+        <div class="editor">
+          <pre class="gutter" id="gutter" aria-hidden="true">1</pre>
+          <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Pythonコード"></textarea>
+        </div>
+        <div class="keys"><span><kbd>Tab</kbd> 字下げ</span><span><kbd>Shift</kbd>+<kbd>Tab</kbd> 字下げを戻す</span><span><kbd>Ctrl</kbd>+<kbd>Enter</kbd> 提出</span><span><kbd>Esc</kbd> → <kbd>Tab</kbd> 次のボタンへ</span></div>
+        <div class="result" id="result" aria-live="polite"><p class="empty">コードを書いたら「サンプルで試す」で確認し、「提出する」で全部のテストケースを採点します。</p></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script type="application/json" id="data">{"sections": {"A": "はじめの一歩 — 関数と計算", "B": "もし〜なら（if）", "C": "くり返しとリスト", "D": "ライントレース", "E": "ジャイロで向きをあやつる", "F": "大会の作戦を立てよう"}, "problems": [{"id": "A1", "sec": "A", "title": "スピードを2倍にしよう", "points": 100, "func": "double", "sig": "def double(speed):", "statement": "\n<p>ようこそ！ この問題集では、ロボットのプログラムで使う<b>関数<\/b>を作ります。<\/p>\n<p>関数は「材料（引数）を受け取って、答え（返り値）を返す」小さな機械です。<\/p>\n<pre>def double(speed):     # 関数の名前は double、材料は speed\n    return speed * 2   # return のうしろが答え<\/pre>\n<p>この問題では、スピード <code>speed<\/code> を受け取って、その<b>2倍<\/b>を返す関数 <code>double<\/code> を作ってください。<\/p>\n<p>上のコードをそのまま書けば正解です。まずは「提出する」まで体験してみよう。<\/p>", "constraints": ["-1000 ≤ speed ≤ 1000", "speed は整数または小数"], "hint": "かけ算は <code>*<\/code>、わり算は <code>/<\/code> です。<code>return<\/code> の行は、<code>def<\/code> の行より<b>スペース4つ分<\/b>右に下げて（インデントして）書きます。", "usage": "# ロボットの準備（ほかの問題でもこの4つは用意してあるものとします）\nfrom pybricks.hubs import PrimeHub\nfrom pybricks.pupdevices import Motor, ColorSensor\nfrom pybricks.parameters import Port, Direction\nfrom pybricks.tools import wait\n\nhub = PrimeHub()\nleft = Motor(Port.A, Direction.COUNTERCLOCKWISE)\nright = Motor(Port.B)\nsensor = ColorSensor(Port.C)\n\nspeed = double(200)     # 400 になる\nleft.run(speed)\nright.run(speed)", "ref": "def double(speed):\n    return speed * 2\n", "samples": [{"args": [200], "call": "double(200)", "out": "400"}, {"args": [-50], "call": "double(-50)", "out": "-100"}, {"args": [2.5], "call": "double(2.5)", "out": "5"}], "tests": [[200], [-50], [2.5], [0], [1], [-1000], [1000], [333], [0.25]]}, {"id": "A2", "sec": "A", "title": "タイヤ1回転で進むきょり", "points": 100, "func": "tire_around", "sig": "def tire_around(diameter):", "statement": "\n<p>タイヤが1回転すると、ロボットは<b>タイヤのまわりの長さ（円周）<\/b>だけ進みます。<\/p>\n<p>円周は <code>直径 × 3.14<\/code> で計算できます。<\/p>\n<p>タイヤの直径 <code>diameter<\/code>（mm）を受け取って、タイヤが1回転したときに進むきょり（mm）を返してください。円周率は <b>3.14<\/b> を使います。<\/p>", "constraints": ["10 ≤ diameter ≤ 200", "diameter は整数または小数"], "hint": "算数で習った「円周 = 直径 × 円周率」をそのまま式にします。答えが小数になっても大丈夫です。", "usage": "ONE_TURN = tire_around(56)    # SPIKEの標準タイヤは直径56mm → 175.84mm\nprint(\"1回転で\", ONE_TURN, \"mm 進む\")", "ref": "def tire_around(diameter):\n    return diameter * 3.14\n", "samples": [{"args": [56], "call": "tire_around(56)", "out": "175.84"}, {"args": [100], "call": "tire_around(100)", "out": "314"}, {"args": [62.4], "call": "tire_around(62.4)", "out": "195.936"}], "tests": [[56], [100], [62.4], [10], [200], [88], [43.2], [17.5], [150]]}, {"id": "A3", "sec": "A", "title": "白と黒のまん中（しきい値）", "points": 100, "func": "threshold", "sig": "def threshold(black, white):", "statement": "\n<p>カラーセンサーの<b>反射光<\/b>の値は、黒い線の上では小さく、白い床の上では大きくなります。<\/p>\n<p>黒か白かを見分けるには、黒の値と白の値の<b>ちょうどまん中<\/b>の数（しきい値）を使うとうまくいきます。<\/p>\n<p>黒の上で測った値 <code>black<\/code> と、白の上で測った値 <code>white<\/code> を受け取って、2つの<b>平均<\/b>を返してください。<\/p>", "constraints": ["0 ≤ black ≤ white ≤ 100", "black, white は整数"], "hint": "2つの数の平均は「(1つ目 + 2つ目) ÷ 2」です。Python では <code>(black + white) / 2<\/code> のように<b>カッコ<\/b>を忘れずに。カッコがないと、わり算が先に計算されてしまいます。", "usage": "# 大会の前に、コースの上で黒と白を測っておく\nBLACK = 8\nWHITE = 92\nTH = threshold(BLACK, WHITE)   # 50.0\nprint(\"しきい値は\", TH)", "ref": "def threshold(black, white):\n    return (black + white) / 2\n", "samples": [{"args": [8, 92], "call": "threshold(8, 92)", "out": "50"}, {"args": [10, 70], "call": "threshold(10, 70)", "out": "40"}, {"args": [5, 6], "call": "threshold(5, 6)", "out": "5.5"}], "tests": [[8, 92], [10, 70], [5, 6], [0, 100], [0, 0], [100, 100], [12, 88], [3, 97], [20, 61], [45, 46]]}, {"id": "A4", "sec": "A", "title": "モーターを何度回す？", "points": 200, "func": "to_degrees", "sig": "def to_degrees(distance, diameter):", "statement": "\n<p>ロボットを <code>distance<\/code> mm まっすぐ進めたいです。タイヤの直径は <code>diameter<\/code> mm です。<\/p>\n<p>モーター（タイヤ）を<b>何度<\/b>回せばよいかを返してください。タイヤが1回転すると 360度 です。<\/p>\n<ol>\n<li>タイヤ1回転で進むきょり = <code>diameter × 3.14<\/code>（A2と同じ）<\/li>\n<li>何回転すればよいか = <code>distance ÷ 1回転で進むきょり<\/code><\/li>\n<li>何度回せばよいか = <code>回転数 × 360<\/code><\/li>\n<\/ol>\n<p><code>distance<\/code> がマイナスのときは後ろに進むので、答えもマイナスになります。<\/p>", "constraints": ["-3000 ≤ distance ≤ 3000", "20 ≤ diameter ≤ 100"], "hint": "いっぺんに書かずに、関数の中で <code>one = diameter * 3.14<\/code> のように<b>変数<\/b>を作り、1行ずつ計算していくと分かりやすくなります。", "usage": "deg = to_degrees(300, 56)        # 30cm 進むには？\nleft.run_angle(400, deg, wait=False)   # 左右を同時に回す\nright.run_angle(400, deg)", "ref": "def to_degrees(distance, diameter):\n    one = diameter * 3.14\n    turns = distance / one\n    return turns * 360\n", "starter": "def to_degrees(distance, diameter):\n    one = 0      # ① 1回転で進むきょり\n    turns = 0    # ② 何回転すればよいか\n    return 0     # ③ 何度回せばよいか\n", "samples": [{"args": [175.84, 56], "call": "to_degrees(175.84, 56)", "out": "360"}, {"args": [300, 56], "call": "to_degrees(300, 56)", "out": "614.194722"}, {"args": [-100, 62.4], "call": "to_degrees(-100, 62.4)", "out": "-183.733464"}], "tests": [[175.84, 56], [300, 56], [-100, 62.4], [0, 56], [1000, 56], [-1000, 56], [314, 100], [62.8, 20], [2500, 43.2], [1, 88]]}, {"id": "B1", "sec": "B", "title": "黒かな？白かな？", "points": 100, "func": "black_or_white", "sig": "def black_or_white(ref, th):", "statement": "\n<p>カラーセンサーの反射光の値 <code>ref<\/code> と、しきい値 <code>th<\/code> が与えられます。<\/p>\n<ul>\n<li><code>ref<\/code> が <code>th<\/code> より<b>小さい<\/b>とき → 文字列 <code>\"BLACK\"<\/code> を返す<\/li>\n<li>そうでないとき → 文字列 <code>\"WHITE\"<\/code> を返す<\/li>\n<\/ul>\n<pre>if 条件:\n    条件が正しいときにすること\nelse:\n    そうでないときにすること<\/pre>", "constraints": ["0 ≤ ref ≤ 100", "0 ≤ th ≤ 100"], "hint": "「小さい」は <code>&lt;<\/code> です。<code>ref<\/code> と <code>th<\/code> がちょうど同じときは「小さい」ではないので <code>\"WHITE\"<\/code> になります。文字列は <code>\"BLACK\"<\/code> のようにダブルクォーテーションで囲みます。", "usage": "if black_or_white(sensor.reflection(), 50) == \"BLACK\":\n    hub.speaker.beep()      # 黒い線を見つけたら音を鳴らす", "ref": "def black_or_white(ref, th):\n    if ref < th:\n        return \"BLACK\"\n    else:\n        return \"WHITE\"\n", "samples": [{"args": [12, 50], "call": "black_or_white(12, 50)", "out": "\"BLACK\""}, {"args": [85, 50], "call": "black_or_white(85, 50)", "out": "\"WHITE\""}, {"args": [50, 50], "call": "black_or_white(50, 50)", "out": "\"WHITE\""}], "tests": [[12, 50], [85, 50], [50, 50], [49, 50], [51, 50], [0, 0], [100, 100], [0, 100], [30, 45.5], [46, 45.5]]}, {"id": "B2", "sec": "B", "title": "パワーを -100〜100 に収める", "points": 100, "func": "limit", "sig": "def limit(power):", "statement": "\n<p>モーターに渡すパワーは <code>-100<\/code> から <code>100<\/code> までと決まっています。計算した値がはみ出したら、範囲の中に収めましょう。<\/p>\n<ul>\n<li><code>power<\/code> が 100 より大きい → <code>100<\/code> を返す<\/li>\n<li><code>power<\/code> が -100 より小さい → <code>-100<\/code> を返す<\/li>\n<li>それ以外 → <code>power<\/code> をそのまま返す<\/li>\n<\/ul>", "constraints": ["-10000 ≤ power ≤ 10000"], "hint": "3つに分けるときは <code>if<\/code> → <code>elif<\/code> → <code>else<\/code> を使います。<code>elif<\/code> は「そうでなくて、もし〜なら」という意味です。", "usage": "power = 30 + 2 * 50       # 計算したら 130 になってしまった\nleft.dc(limit(power))      # 100 に収めてから渡す", "ref": "def limit(power):\n    if power > 100:\n        return 100\n    elif power < -100:\n        return -100\n    else:\n        return power\n", "samples": [{"args": [130], "call": "limit(130)", "out": "100"}, {"args": [-250], "call": "limit(-250)", "out": "-100"}, {"args": [42], "call": "limit(42)", "out": "42"}], "tests": [[130], [-250], [42], [100], [-100], [0], [101], [-101], [100.5], [-99.5], [9999], [-9999]]}, {"id": "B3", "sec": "B", "title": "右？左？まっすぐ？", "points": 200, "func": "which_way", "sig": "def which_way(now, goal):", "statement": "\n<p>ロボットの今の向き <code>now<\/code> 度と、向きたい方向 <code>goal<\/code> 度が与えられます（右回りをプラスとします）。<\/p>\n<ul>\n<li><code>goal<\/code> が <code>now<\/code> より大きい → 右に回るので <code>\"RIGHT\"<\/code><\/li>\n<li><code>goal<\/code> が <code>now<\/code> より小さい → 左に回るので <code>\"LEFT\"<\/code><\/li>\n<li>同じ → <code>\"STRAIGHT\"<\/code><\/li>\n<\/ul>\n<p>を返してください。<\/p>", "constraints": ["-720 ≤ now, goal ≤ 720"], "hint": "「同じ」は <code>==<\/code>（イコール2つ）で調べます。<code>=<\/code> 1つは「変数に入れる」なので、まちがえないように。", "usage": "d = which_way(hub.imu.heading(), 90)\nif d == \"RIGHT\":\n    left.run(200)\n    right.run(-200)\nelif d == \"LEFT\":\n    left.run(-200)\n    right.run(200)", "ref": "def which_way(now, goal):\n    if goal > now:\n        return \"RIGHT\"\n    elif goal < now:\n        return \"LEFT\"\n    else:\n        return \"STRAIGHT\"\n", "samples": [{"args": [0, 90], "call": "which_way(0, 90)", "out": "\"RIGHT\""}, {"args": [45, -30], "call": "which_way(45, -30)", "out": "\"LEFT\""}, {"args": [90, 90], "call": "which_way(90, 90)", "out": "\"STRAIGHT\""}], "tests": [[0, 90], [45, -30], [90, 90], [0, 0], [-90, -91], [-90, -89], [720, -720], [-720, 720], [12.5, 12.5], [10, 10.5]]}, {"id": "B4", "sec": "B", "title": "色の名前を当てよう", "points": 300, "func": "color_name", "sig": "def color_name(h, s, v):", "statement": "\n<p>Pybricks のカラーセンサーは、色を3つの数で教えてくれます。<\/p>\n<ul>\n<li><code>h<\/code>：色合い（0〜359）。赤→黄→緑→青と、虹のように変わる<\/li>\n<li><code>s<\/code>：あざやかさ（0〜100）。白っぽいと小さい<\/li>\n<li><code>v<\/code>：明るさ（0〜100）。黒っぽいと小さい<\/li>\n<\/ul>\n<p>次のルールを<b>上から順番に<\/b>調べて、最初に当てはまった色の名前を返してください。<\/p>\n<ol>\n<li><code>v<\/code> が 15 より小さい → <code>\"BLACK\"<\/code><\/li>\n<li><code>s<\/code> が 25 より小さい → <code>\"WHITE\"<\/code><\/li>\n<li><code>h<\/code> が 20 より小さい、または <code>h<\/code> が 330 以上 → <code>\"RED\"<\/code><\/li>\n<li><code>h<\/code> が 70 より小さい → <code>\"YELLOW\"<\/code><\/li>\n<li><code>h<\/code> が 170 より小さい → <code>\"GREEN\"<\/code><\/li>\n<li><code>h<\/code> が 260 より小さい → <code>\"BLUE\"<\/code><\/li>\n<li>どれにも当てはまらない → <code>\"NONE\"<\/code><\/li>\n<\/ol>", "constraints": ["0 ≤ h ≤ 359", "0 ≤ s, v ≤ 100", "h, s, v は整数"], "hint": "ルールの順番がそのまま <code>if<\/code>・<code>elif<\/code> の順番になります。「または」は <code>or<\/code> です。たとえば4番目は、3番目が当てはまらなかったときだけ調べるので、「20以上」と書かなくても大丈夫です。", "usage": "c = sensor.hsv()                      # 色を読む\nname = color_name(c.h, c.s, c.v)\nif name == \"RED\":\n    print(\"赤いブロック！\")", "ref": "def color_name(h, s, v):\n    if v < 15:\n        return \"BLACK\"\n    elif s < 25:\n        return \"WHITE\"\n    elif h < 20 or h >= 330:\n        return \"RED\"\n    elif h < 70:\n        return \"YELLOW\"\n    elif h < 170:\n        return \"GREEN\"\n    elif h < 260:\n        return \"BLUE\"\n    else:\n        return \"NONE\"\n", "samples": [{"args": [355, 80, 70], "call": "color_name(355, 80, 70)", "out": "\"RED\""}, {"args": [210, 75, 60], "call": "color_name(210, 75, 60)", "out": "\"BLUE\""}, {"args": [50, 10, 90], "call": "color_name(50, 10, 90)", "out": "\"WHITE\""}], "tests": [[355, 80, 70], [210, 75, 60], [50, 10, 90], [120, 70, 10], [0, 90, 80], [19, 90, 80], [20, 90, 80], [69, 90, 80], [70, 90, 80], [169, 90, 80], [170, 90, 80], [259, 90, 80], [260, 90, 80], [329, 90, 80], [330, 90, 80], [100, 24, 80], [100, 25, 80], [100, 90, 14], [100, 90, 15], [300, 5, 5], [45, 60, 40], [5, 90, 10], [350, 10, 90], [0, 0, 0], [200, 5, 95]]}, {"id": "C1", "sec": "C", "title": "ぜんぶでどれだけ進んだ？", "points": 100, "func": "total", "sig": "def total(moves):", "statement": "\n<p>ロボットが何回かに分けて進みました。それぞれ進んだきょり（mm）が<b>リスト<\/b> <code>moves<\/code> で与えられます。<\/p>\n<p>全部たした合計のきょりを返してください。リストが空（<code>[]<\/code>）のときは <code>0<\/code> です。<\/p>\n<pre>for m in moves:      # moves の中身を1つずつ m に入れてくり返す\n    ...<\/pre>", "constraints": ["0 ≤ len(moves) ≤ 100", "-1000 ≤ 各きょり ≤ 1000"], "hint": "ループの前に <code>s = 0<\/code> を用意して、ループの中で <code>s = s + m<\/code> とたしていきます。最後に <code>return s<\/code>。（<code>sum(moves)<\/code> という便利な書き方もあります）", "usage": "moves = [300, 150, -50, 420]\nprint(\"合計\", total(moves), \"mm 進んだ\")", "ref": "def total(moves):\n    s = 0\n    for m in moves:\n        s = s + m\n    return s\n", "samples": [{"args": [[300, 150, 420]], "call": "total([300, 150, 420])", "out": "870"}, {"args": [[]], "call": "total([])", "out": "0"}, {"args": [[100, -40, 25.5]], "call": "total([100, -40, 25.5])", "out": "85.5"}], "tests": [[[300, 150, 420]], [[]], [[100, -40, 25.5]], [[0]], [[1000]], [[-1000, -1000]], [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]], [[50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50]], [[-5, 5, -5, 5]]]}, {"id": "C2", "sec": "C", "title": "何回か測って平均しよう", "points": 200, "func": "average", "sig": "def average(values):", "statement": "\n<p>センサーの値は、同じ場所で測っても少しずつ変わります。何回か測って<b>平均<\/b>をとると、安定した値になります。<\/p>\n<p>測った値のリスト <code>values<\/code> の平均を返してください。<\/p>\n<p>平均 = 合計 ÷ 個数 です。リストの個数は <code>len(values)<\/code> で分かります。<\/p>", "constraints": ["1 ≤ len(values) ≤ 100", "0 ≤ 各値 ≤ 100"], "hint": "C1 で合計を出す方法を作りましたね。合計が出せたら、<code>len(values)<\/code> でわります。", "usage": "vals = []\nfor i in range(10):              # 10回測る\n    vals.append(sensor.reflection())\n    wait(20)\nWHITE = average(vals)", "ref": "def average(values):\n    s = 0\n    for v in values:\n        s = s + v\n    return s / len(values)\n", "samples": [{"args": [[90, 92, 91]], "call": "average([90, 92, 91])", "out": "91"}, {"args": [[10, 20]], "call": "average([10, 20])", "out": "15"}, {"args": [[55]], "call": "average([55])", "out": "55"}], "tests": [[[90, 92, 91]], [[10, 20]], [[55]], [[0, 0, 0]], [[100, 100, 100, 100, 100, 100, 100]], [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]], [[8, 9, 7, 8, 10, 6]], [[0, 100]], [[33, 33, 34]]]}, {"id": "C3", "sec": "C", "title": "黒は何回？", "points": 200, "func": "count_black", "sig": "def count_black(values, th):", "statement": "\n<p>ロボットが走りながら、反射光の値を何回か測りました。そのリスト <code>values<\/code> と、しきい値 <code>th<\/code> が与えられます。<\/p>\n<p>値が <code>th<\/code> より<b>小さかった<\/b>（黒だった）回数を返してください。<\/p>", "constraints": ["0 ≤ len(values) ≤ 100", "0 ≤ 各値, th ≤ 100"], "hint": "数える変数 <code>count = 0<\/code> を用意して、<code>for<\/code> の中で <code>if<\/code> を使い、黒のときだけ <code>count = count + 1<\/code> します。", "usage": "log = []\nfor i in range(50):\n    log.append(sensor.reflection())\n    wait(10)\nprint(\"黒だった回数:\", count_black(log, 50))", "ref": "def count_black(values, th):\n    count = 0\n    for v in values:\n        if v < th:\n            count = count + 1\n    return count\n", "samples": [{"args": [[90, 10, 12, 88, 9], 50], "call": "count_black([90, 10, 12, 88, 9], 50)", "out": "3"}, {"args": [[], 50], "call": "count_black([], 50)", "out": "0"}, {"args": [[50, 49, 51], 50], "call": "count_black([50, 49, 51], 50)", "out": "1"}], "tests": [[[90, 10, 12, 88, 9], 50], [[], 50], [[50, 49, 51], 50], [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 50], [[100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], 50], [[30, 30, 30], 30], [[30, 30, 30], 31], [[5, 95, 5, 95, 5, 95, 5], 50], [[10, 20, 30, 40, 50, 60, 70, 80, 90], 45.5]]}, {"id": "C4", "sec": "C", "title": "だんだん速く", "points": 300, "func": "speed_up", "sig": "def speed_up(start, goal, step):", "statement": "\n<p>いきなり速く走り出すと、タイヤがすべってしまいます。そこで、スピードを少しずつ上げていきます。<\/p>\n<p>スピード <code>start<\/code> から始めて、1回ごとに <code>step<\/code> ずつ上げ、<code>goal<\/code> になったら終わりです。ただし <code>goal<\/code> を<b>こえそうなとき<\/b>は、ちょうど <code>goal<\/code> にします。<\/p>\n<p>1回ごとのスピードを順番にリストに入れて返してください。最初の <code>start<\/code> は入れません。<code>start<\/code> と <code>goal<\/code> が同じなら <code>[]<\/code> を返します。<\/p>\n<p>例：<code>start=0, goal=100, step=30<\/code> → <code>[30, 60, 90, 100]<\/code><\/p>", "constraints": ["0 ≤ start ≤ goal ≤ 1000", "1 ≤ step ≤ 1000", "start, goal, step は整数"], "hint": "<code>while v &lt; goal:<\/code> で「まだ goal に届いていない間」くり返します。リストに入れるのは <code>log.append(v)<\/code>。<code>v != goal<\/code> で書くと、goal を飛びこえたときに<b>止まらなくなる<\/b>ので注意。", "usage": "for v in speed_up(0, 600, 50):\n    left.run(v)\n    right.run(v)\n    wait(20)            # 20ミリ秒ごとに少しずつ速く", "ref": "def speed_up(start, goal, step):\n    log = []\n    v = start\n    while v < goal:\n        v = v + step\n        if v > goal:\n            v = goal\n        log.append(v)\n    return log\n", "samples": [{"args": [0, 100, 30], "call": "speed_up(0, 100, 30)", "out": "[30, 60, 90, 100]"}, {"args": [50, 50, 10], "call": "speed_up(50, 50, 10)", "out": "[]"}, {"args": [100, 400, 100], "call": "speed_up(100, 400, 100)", "out": "[200, 300, 400]"}], "tests": [[0, 100, 30], [50, 50, 10], [100, 400, 100], [0, 600, 50], [0, 1, 1000], [0, 1000, 1], [0, 10, 3], [995, 1000, 2], [0, 0, 5], [200, 205, 5]]}, {"id": "D1", "sec": "D", "title": "カクカク・ライントレース", "points": 200, "func": "on_off_trace", "sig": "def on_off_trace(ref, th, fast, slow):", "statement": "\n<p>黒い線の<b>左のふち<\/b>にそって走ります。<\/p>\n<ul>\n<li><code>ref<\/code> が <code>th<\/code> より小さい（黒の上＝右に寄りすぎ）→ 左に曲がる：<code>[slow, fast]<\/code><\/li>\n<li>それ以外（白の上＝左に寄りすぎ）→ 右に曲がる：<code>[fast, slow]<\/code><\/li>\n<\/ul>\n<p><code>[左のスピード, 右のスピード]<\/code> の形の<b>リスト<\/b>を返してください。<\/p>", "constraints": ["0 ≤ ref, th ≤ 100", "0 ≤ slow ≤ fast ≤ 1000"], "hint": "リストは <code>return [slow, fast]<\/code> のように書けます。左のタイヤを遅くすると、ロボットは左に曲がります。", "usage": "while True:\n    l, r = on_off_trace(sensor.reflection(), 50, 250, 80)\n    left.run(l)\n    right.run(r)", "ref": "def on_off_trace(ref, th, fast, slow):\n    if ref < th:\n        return [slow, fast]\n    else:\n        return [fast, slow]\n", "samples": [{"args": [15, 50, 250, 80], "call": "on_off_trace(15, 50, 250, 80)", "out": "[80, 250]"}, {"args": [85, 50, 250, 80], "call": "on_off_trace(85, 50, 250, 80)", "out": "[250, 80]"}, {"args": [50, 50, 300, 0], "call": "on_off_trace(50, 50, 300, 0)", "out": "[300, 0]"}], "tests": [[15, 50, 250, 80], [85, 50, 250, 80], [50, 50, 300, 0], [49, 50, 200, 100], [51, 50, 200, 100], [0, 0, 100, 100], [100, 100, 500, 400], [30, 45.5, 400, 150]]}, {"id": "D2", "sec": "D", "title": "ずれに合わせて曲がる量", "points": 200, "func": "p_turn", "sig": "def p_turn(ref, target, kp):", "statement": "\n<p>D1 は「右か左か」の2つしかないので、カクカク走ります。<\/p>\n<p>そこで、<b>ずれの大きさ<\/b>に合わせて曲がる量を変えます（P制御といいます）。<\/p>\n<ol>\n<li>ずれ <code>error = ref - target<\/code><\/li>\n<li>曲がる量 <code>turn = kp × error<\/code><\/li>\n<\/ol>\n<p><code>turn<\/code> を返してください。<code>kp<\/code> は「どれだけ強く曲がるか」を決める数です。<\/p>", "constraints": ["0 ≤ ref, target ≤ 100", "0 ≤ kp ≤ 50"], "hint": "ずれが大きいほど、曲がる量も大きくなります。<code>ref<\/code> と <code>target<\/code> が同じなら、曲がる量は 0 です。", "usage": "TARGET = 50\nturn = p_turn(sensor.reflection(), TARGET, 3)\nprint(\"曲がる量:\", turn)", "ref": "def p_turn(ref, target, kp):\n    error = ref - target\n    return kp * error\n", "samples": [{"args": [60, 50, 3], "call": "p_turn(60, 50, 3)", "out": "30"}, {"args": [40, 50, 3], "call": "p_turn(40, 50, 3)", "out": "-30"}, {"args": [50, 50, 10], "call": "p_turn(50, 50, 10)", "out": "0"}], "tests": [[60, 50, 3], [40, 50, 3], [50, 50, 10], [100, 50, 2], [0, 50, 2], [0, 0, 50], [77, 45.5, 1.5], [20, 60, 0], [51, 50, 0.5]]}, {"id": "D3", "sec": "D", "title": "なめらか・ライントレース", "points": 300, "func": "p_trace", "sig": "def p_trace(ref, target, kp, base):", "statement": "\n<p>D2 の曲がる量 <code>turn<\/code> を使って、左右のタイヤのスピードを決めます。<\/p>\n<ol>\n<li><code>turn = kp × (ref - target)<\/code>（D2 と同じ）<\/li>\n<li>左のスピード = <code>base + turn<\/code><\/li>\n<li>右のスピード = <code>base - turn<\/code><\/li>\n<\/ol>\n<p><code>[左のスピード, 右のスピード]<\/code> のリストを返してください。<code>base<\/code> はまっすぐ走るときのスピードです。<\/p>", "constraints": ["0 ≤ ref, target ≤ 100", "0 ≤ kp ≤ 50", "0 ≤ base ≤ 1000"], "hint": "白の上（<code>ref<\/code> が大きい）では <code>turn<\/code> がプラスになり、左が速く・右が遅くなって右に曲がります。D1 と同じ「左のふち」を走る動きになっているか、確かめてみよう。", "usage": "TARGET = 50\nwhile True:\n    l, r = p_trace(sensor.reflection(), TARGET, 3, 250)\n    left.run(l)\n    right.run(r)\n    wait(10)", "ref": "def p_trace(ref, target, kp, base):\n    turn = kp * (ref - target)\n    return [base + turn, base - turn]\n", "samples": [{"args": [50, 50, 3, 250], "call": "p_trace(50, 50, 3, 250)", "out": "[250, 250]"}, {"args": [70, 50, 3, 250], "call": "p_trace(70, 50, 3, 250)", "out": "[310, 190]"}, {"args": [20, 50, 5, 200], "call": "p_trace(20, 50, 5, 200)", "out": "[50, 350]"}], "tests": [[50, 50, 3, 250], [70, 50, 3, 250], [20, 50, 5, 200], [100, 50, 4, 300], [0, 50, 4, 300], [0, 100, 50, 0], [55.5, 42.3, 3.7, 250], [61, 60, 1, 1000], [33, 33, 9, 0]]}, {"id": "D4", "sec": "D", "title": "交差点を数えよう", "points": 400, "func": "count_cross", "sig": "def count_cross(values, th):", "statement": "\n<p>コースには、黒い線が横切る<b>交差点<\/b>があります。交差点の数を数えれば、ロボットが今どこにいるか分かります。<\/p>\n<p>走りながら測った反射光の値のリスト <code>values<\/code> と、しきい値 <code>th<\/code> が与えられます。<code>th<\/code> より小さい値が黒、それ以外が白です。<\/p>\n<p>黒の上をしばらく走ると、黒の値が<b>何回も続けて<\/b>出ます。そこで「<b>1つ前が白で、今が黒<\/b>」になった回数だけを数えて返してください。リストの最初の値は、1つ前がないので数えません。<\/p>\n<p>例：<code>[90, 10, 12, 88, 9, 8]<\/code>（th=50）→ 白→黒 が2回なので <code>2<\/code><\/p>", "constraints": ["0 ≤ len(values) ≤ 200", "0 ≤ 各値, th ≤ 100"], "hint": "1つ前の値を覚えておく変数 <code>prev<\/code> を使います。または <code>for i in range(1, len(values)):<\/code> として、<code>values[i-1]<\/code>（1つ前）と <code>values[i]<\/code>（今）を比べる方法もあります。", "usage": "count = 0\nprev = sensor.reflection()\nwhile count < 3:                 # 3つ目の交差点で止まる\n    now = sensor.reflection()\n    if prev >= 50 and now < 50:\n        count = count + 1\n    prev = now\n    left.run(200)\n    right.run(200)\nleft.brake()\nright.brake()", "ref": "def count_cross(values, th):\n    count = 0\n    for i in range(1, len(values)):\n        if values[i - 1] >= th and values[i] < th:\n            count = count + 1\n    return count\n", "samples": [{"args": [[90, 10, 12, 88, 9, 8], 50], "call": "count_cross([90, 10, 12, 88, 9, 8], 50)", "out": "2"}, {"args": [[10, 10, 90, 90], 50], "call": "count_cross([10, 10, 90, 90], 50)", "out": "0"}, {"args": [[], 50], "call": "count_cross([], 50)", "out": "0"}], "tests": [[[90, 10, 12, 88, 9, 8], 50], [[10, 10, 90, 90], 50], [[], 50], [[10], 50], [[90], 50], [[90, 10], 50], [[50, 49, 50, 49], 50], [[10, 90, 10, 90, 10, 90, 10], 50], [[90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 90, 90, 90, 90, 90], 50], [[95, 60, 40, 20, 40, 60, 95, 30], 45]]}, {"id": "E1", "sec": "E", "title": "あと何度回る？", "points": 100, "func": "remaining", "sig": "def remaining(goal, now):", "statement": "\n<p>ハブの中の<b>ジャイロセンサー<\/b>を使うと、ロボットが今どちらを向いているか（何度回ったか）が分かります。<\/p>\n<p>向きたい角度 <code>goal<\/code> と、今の角度 <code>now<\/code> が与えられます（右回りがプラス）。<b>あと何度<\/b>回ればよいかを返してください。<\/p>\n<p>答えがプラスなら右に、マイナスなら左に回ることになります。<\/p>", "constraints": ["-720 ≤ goal, now ≤ 720"], "hint": "「あといくつ」はひき算です。どちらからどちらを引くか、例で確かめてみよう。", "usage": "hub.imu.reset_heading(0)\nleft.run(150)\nright.run(-150)\nwhile remaining(90, hub.imu.heading()) > 0:   # 90度になるまで回る\n    wait(5)\nleft.brake()\nright.brake()", "ref": "def remaining(goal, now):\n    return goal - now\n", "samples": [{"args": [90, 30], "call": "remaining(90, 30)", "out": "60"}, {"args": [0, 45], "call": "remaining(0, 45)", "out": "-45"}, {"args": [-90, -90], "call": "remaining(-90, -90)", "out": "0"}], "tests": [[90, 30], [0, 45], [-90, -90], [0, 0], [180, -180], [-720, 720], [45.5, 0.25], [360, 359], [-10, 10]]}, {"id": "E2", "sec": "E", "title": "ジャイロでまっすぐ走る", "points": 200, "func": "gyro_straight", "sig": "def gyro_straight(heading, base, kp):", "statement": "\n<p>左右のモーターに同じスピードを出しても、ロボットは少しずつ曲がってしまいます。ジャイロで向きを見ながら直すと、まっすぐ走れます。<\/p>\n<p>スタートしたときの向きを 0 度とします。今の向き <code>heading<\/code> が右にずれていたら（プラス）、左に戻します。<\/p>\n<ul>\n<li>左のスピード = <code>base - kp × heading<\/code><\/li>\n<li>右のスピード = <code>base + kp × heading<\/code><\/li>\n<\/ul>\n<p><code>[左のスピード, 右のスピード]<\/code> のリストを返してください。<\/p>", "constraints": ["-90 ≤ heading ≤ 90", "0 ≤ base ≤ 1000", "0 ≤ kp ≤ 50"], "hint": "<code>heading<\/code> がプラス（右にずれた）とき、左が遅く・右が速くなって左に戻ります。式を2行に分けて変数に入れてから、リストで返すと分かりやすいです。", "usage": "hub.imu.reset_heading(0)\nfor i in range(200):\n    l, r = gyro_straight(hub.imu.heading(), 300, 5)\n    left.run(l)\n    right.run(r)\n    wait(10)", "ref": "def gyro_straight(heading, base, kp):\n    l = base - kp * heading\n    r = base + kp * heading\n    return [l, r]\n", "samples": [{"args": [0, 300, 5], "call": "gyro_straight(0, 300, 5)", "out": "[300, 300]"}, {"args": [4, 300, 5], "call": "gyro_straight(4, 300, 5)", "out": "[280, 320]"}, {"args": [-2, 200, 10], "call": "gyro_straight(-2, 200, 10)", "out": "[220, 180]"}], "tests": [[0, 300, 5], [4, 300, 5], [-2, 200, 10], [90, 500, 1], [-90, 500, 1], [3, 0, 50], [1.5, 250, 4], [-0.5, 400, 6], [10, 1000, 0]]}, {"id": "E3", "sec": "E", "title": "角度を 0〜359 にそろえる", "points": 200, "func": "wrap360", "sig": "def wrap360(angle):", "statement": "\n<p>ジャイロの角度は、ぐるぐる回ると 370度 や -90度 のようになります。でも 370度 は 10度 と同じ向きで、-90度 は 270度 と同じ向きです。<\/p>\n<p>角度 <code>angle<\/code> を、同じ向きを表す <b>0 以上 360 より小さい<\/b>角度に直して返してください。<\/p>\n<p>例：<code>370 → 10<\/code>、<code>-90 → 270<\/code>、<code>720 → 0<\/code><\/p>", "constraints": ["-100000 ≤ angle ≤ 100000", "angle は整数または小数"], "hint": "Python の <code>%<\/code> は「わり算のあまり」です。<code>angle % 360<\/code> は、マイナスの数でも 0〜359 の答えになります。<code>while<\/code> で 360 を足したり引いたりする方法でも作れます。", "usage": "h = wrap360(hub.imu.heading())\nprint(\"今の向き:\", h, \"度\")", "ref": "def wrap360(angle):\n    return angle % 360\n", "samples": [{"args": [370], "call": "wrap360(370)", "out": "10"}, {"args": [-90], "call": "wrap360(-90)", "out": "270"}, {"args": [720], "call": "wrap360(720)", "out": "0"}], "tests": [[370], [-90], [720], [0], [359], [360], [-360], [-1], [1], [45.5], [-0.5], [100000], [-100000], [1080.25]]}, {"id": "E4", "sec": "E", "title": "近い方に回ろう", "points": 400, "func": "turn_needed", "sig": "def turn_needed(now, goal):", "statement": "\n<p>今 <code>now<\/code> 度を向いているロボットを、<code>goal<\/code> 度に向けます。右回りでも左回りでも行けますが、<b>回る角度が小さい方<\/b>を選びます。<\/p>\n<p>右回りならプラス、左回りならマイナスで、何度回るかを返してください。答えは <b>-180 より大きく 180 以下<\/b> にします（ちょうど反対向きのときは <code>180<\/code>）。<\/p>\n<p>例：<code>now=350, goal=10<\/code> → 右に 20度 回るのが近いので <code>20<\/code>。<code>now=10, goal=350<\/code> → <code>-20<\/code>。<\/p>", "constraints": ["-100000 ≤ now, goal ≤ 100000"], "hint": "まず <code>goal - now<\/code> を E3 の方法で 0〜359 にします。それが 180 より大きいときは、反対回りの方が近いので 360 を引きます。", "usage": "def turn_to(goal):\n    while True:\n        e = turn_needed(hub.imu.heading(), goal)\n        if abs(e) < 1:          # ほぼ向いたら終わり\n            break\n        left.run(4 * e)\n        right.run(-4 * e)\n    left.brake()\n    right.brake()\n\nturn_to(90)", "ref": "def turn_needed(now, goal):\n    a = (goal - now) % 360\n    if a > 180:\n        a = a - 360\n    return a\n", "samples": [{"args": [350, 10], "call": "turn_needed(350, 10)", "out": "20"}, {"args": [10, 350], "call": "turn_needed(10, 350)", "out": "-20"}, {"args": [0, 180], "call": "turn_needed(0, 180)", "out": "180"}], "tests": [[350, 10], [10, 350], [0, 180], [0, 0], [0, 90], [90, 0], [180, 0], [-170, 170], [170, -170], [720, 45], [45, -720], [12.5, 200.25], [-3600, 3601], [100, 279], [100, 281]]}, {"id": "F1", "sec": "F", "title": "得点を計算しよう", "points": 200, "func": "score", "sig": "def score(good, near, parked):", "statement": "\n<p>ある練習ミッションの得点ルールです。<\/p>\n<ul>\n<li>正しい場所に置けたブロック：1個 <b>20点<\/b>（<code>good<\/code> 個）<\/li>\n<li>少しずれて置いたブロック：1個 <b>10点<\/b>（<code>near<\/code> 個）<\/li>\n<li>最後にロボットがゴールで止まれたら（<code>parked<\/code> が <code>True<\/code>）：<b>15点<\/b>プラス<\/li>\n<li>ただし、ブロックを<b>1個も置いていない<\/b>ときは、ゴールの15点はもらえません<\/li>\n<\/ul>\n<p>合計の得点を返してください。<\/p>", "constraints": ["0 ≤ good, near ≤ 10", "parked は True か False"], "hint": "<code>parked<\/code> は <code>True<\/code>（はい）か <code>False<\/code>（いいえ）のどちらかです。<code>if parked:<\/code> だけで「parked が True なら」という意味になります。2つの条件をどちらも満たすときは <code>and<\/code> を使います。", "usage": "# 練習走行のあとに、得点の記録をつける\nprint(\"今回の得点:\", score(3, 1, True))", "ref": "def score(good, near, parked):\n    s = good * 20 + near * 10\n    if parked and good + near > 0:\n        s = s + 15\n    return s\n", "samples": [{"args": [3, 1, true], "call": "score(3, 1, True)", "out": "85"}, {"args": [2, 2, false], "call": "score(2, 2, False)", "out": "60"}, {"args": [0, 0, true], "call": "score(0, 0, True)", "out": "0"}], "tests": [[3, 1, true], [2, 2, false], [0, 0, true], [0, 0, false], [0, 1, true], [1, 0, true], [10, 10, true], [10, 10, false], [0, 4, false], [4, 0, true]]}, {"id": "F2", "sec": "F", "title": "色ごとの置き場所", "points": 300, "func": "destinations", "sig": "def destinations(colors):", "statement": "\n<p>ロボットがブロックの色を順番に読みました。色ごとに置く場所の番号が決まっています。<\/p>\n<div class=\"tbl-wrap\"><table class=\"tbl\"><tr><th>色<\/th><th>置き場所<\/th><\/tr>\n<tr><td><code>\"RED\"<\/code><\/td><td>1<\/td><\/tr><tr><td><code>\"YELLOW\"<\/code><\/td><td>2<\/td><\/tr>\n<tr><td><code>\"GREEN\"<\/code><\/td><td>3<\/td><\/tr><tr><td><code>\"BLUE\"<\/code><\/td><td>4<\/td><\/tr><\/table><\/div>\n<p>読んだ色のリスト <code>colors<\/code> を受け取って、運ぶ順番どおりに置き場所の番号を並べたリストを返してください。<\/p>\n<p>例：<code>[\"GREEN\", \"RED\", \"BLUE\"]<\/code> → <code>[3, 1, 4]<\/code><\/p>", "constraints": ["0 ≤ len(colors) ≤ 20", "色は RED, YELLOW, GREEN, BLUE のどれか"], "hint": "<b>辞書<\/b>を使うと便利です。<code>place = {\"RED\": 1, \"YELLOW\": 2, \"GREEN\": 3, \"BLUE\": 4}<\/code> と書くと、<code>place[\"GREEN\"]<\/code> で 3 が取り出せます。<code>if<\/code> と <code>elif<\/code> で4つに分けても作れます。", "usage": "colors = []\nfor i in range(4):\n    colors.append(read_block_color())   # 自分で作った「色を読む関数」\n    next_block()                        # 次のブロックの前へ\nfor p in destinations(colors):\n    go_to_place(p)                      # 置き場所 p まで運ぶ関数", "ref": "def destinations(colors):\n    place = {\"RED\": 1, \"YELLOW\": 2, \"GREEN\": 3, \"BLUE\": 4}\n    result = []\n    for c in colors:\n        result.append(place[c])\n    return result\n", "samples": [{"args": [["GREEN", "RED", "BLUE"]], "call": "destinations([\"GREEN\", \"RED\", \"BLUE\"])", "out": "[3, 1, 4]"}, {"args": [[]], "call": "destinations([])", "out": "[]"}, {"args": [["YELLOW", "YELLOW"]], "call": "destinations([\"YELLOW\", \"YELLOW\"])", "out": "[2, 2]"}], "tests": [[["GREEN", "RED", "BLUE"]], [[]], [["YELLOW", "YELLOW"]], [["RED"]], [["BLUE"]], [["RED", "YELLOW", "GREEN", "BLUE"]], [["BLUE", "GREEN", "YELLOW", "RED"]], [["GREEN", "GREEN", "GREEN", "GREEN", "GREEN", "RED", "RED", "RED"]]]}, {"id": "F3", "sec": "F", "title": "マス目の上のロボット", "points": 400, "func": "grid_move", "sig": "def grid_move(commands):", "statement": "\n<p>方眼紙のようなマス目の上に、ロボットがいます。スタートは <code>(0, 0)<\/code> で、<b>北（上）<\/b>を向いています。<\/p>\n<p>命令の文字列 <code>commands<\/code> を1文字ずつ順番に実行します。<\/p>\n<ul>\n<li><code>\"F\"<\/code>：今向いている方向に1マス進む<\/li>\n<li><code>\"R\"<\/code>：その場で右に90度回る<\/li>\n<li><code>\"L\"<\/code>：その場で左に90度回る<\/li>\n<\/ul>\n<p>北に進むと y が 1 増え、東（右）に進むと x が 1 増えます。南は y が 1 減り、西は x が 1 減ります。<\/p>\n<p>全部の命令が終わったときの位置を <code>[x, y]<\/code> のリストで返してください。<\/p>\n<p>例：<code>\"FFRF\"<\/code> → 北に2マス、右を向いて東に1マス → <code>[1, 2]<\/code><\/p>", "constraints": ["0 ≤ len(commands) ≤ 100", "commands は F, R, L だけでできている"], "hint": "向きを数字で覚えると楽です。北=0、東=1、南=2、西=3 として、<code>R<\/code> で1増やし、<code>L<\/code> で1減らします（<code>% 4<\/code> で 0〜3 に戻す）。文字列も <code>for c in commands:<\/code> で1文字ずつ取り出せます。", "usage": "from pybricks.robotics import DriveBase\nrobot = DriveBase(left, right, 56, 112)   # タイヤ直径56mm・左右の間隔112mm\n\n# 本番前に、命令どおりに動くと最後にどこへ着くか確かめる\nplan = \"FFRFFLF\"\nprint(\"ゴールの位置:\", grid_move(plan))\nfor c in plan:\n    if c == \"F\":\n        robot.straight(300)   # 1マス = 30cm\n    elif c == \"R\":\n        robot.turn(90)\n    else:\n        robot.turn(-90)", "ref": "def grid_move(commands):\n    x = 0\n    y = 0\n    d = 0\n    for c in commands:\n        if c == \"R\":\n            d = (d + 1) % 4\n        elif c == \"L\":\n            d = (d - 1) % 4\n        else:\n            if d == 0:\n                y = y + 1\n            elif d == 1:\n                x = x + 1\n            elif d == 2:\n                y = y - 1\n            else:\n                x = x - 1\n    return [x, y]\n", "samples": [{"args": ["FFRF"], "call": "grid_move(\"FFRF\")", "out": "[1, 2]"}, {"args": [""], "call": "grid_move(\"\")", "out": "[0, 0]"}, {"args": ["LFLF"], "call": "grid_move(\"LFLF\")", "out": "[-1, -1]"}], "tests": [["FFRF"], [""], ["LFLF"], ["F"], ["R"], ["RRRRF"], ["LLLLF"], ["RRF"], ["LLF"], ["FRFRFRF"], ["FLFLFLF"], ["FFRFFLF"], ["RFFFLFFLLLF"], ["FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFRFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"], ["LFRFLFRFLFRFLFRFLFRFLFRFLFRFLFRFLFRFLFRF"]]}, {"id": "F4", "sec": "F", "title": "2分でいくつできる？", "points": 400, "func": "max_missions", "sig": "def max_missions(times, limit):", "statement": "\n<p>WRO の競技時間には限りがあります。ミッションごとにかかる時間（秒）のリスト <code>times<\/code> と、使える時間 <code>limit<\/code> 秒が与えられます。<\/p>\n<p>どのミッションも1回ずつしかできません。時間内に<b>いちばん多くの数<\/b>のミッションをこなすには、<b>かかる時間が短いものから<\/b>順番にやるのがよい作戦です。<\/p>\n<p>短い順にやっていき、合計の時間が <code>limit<\/code> 以下でいられる間に、いくつのミッションができるかを返してください。<\/p>\n<p>例：<code>times=[40, 15, 30, 60]<\/code>、<code>limit=90<\/code> → 15, 30, 40 の順にやると合計85秒で3つ → <code>3<\/code><\/p>", "constraints": ["0 ≤ len(times) ≤ 20", "1 ≤ 各時間 ≤ 120", "0 ≤ limit ≤ 120"], "hint": "<code>sorted(times)<\/code> で、短い順に並べかえた新しいリストが作れます。合計の変数を用意して、1つずつ足していき、<code>limit<\/code> をこえたら <code>break<\/code> でループをぬけます。", "usage": "times = [40, 15, 30, 60]     # 練習で測った各ミッションの時間\nprint(max_missions(times, 120), \"個できそう\")", "ref": "def max_missions(times, limit):\n    count = 0\n    t = 0\n    for x in sorted(times):\n        if t + x > limit:\n            break\n        t = t + x\n        count = count + 1\n    return count\n", "samples": [{"args": [[40, 15, 30, 60], 90], "call": "max_missions([40, 15, 30, 60], 90)", "out": "3"}, {"args": [[50, 50], 100], "call": "max_missions([50, 50], 100)", "out": "2"}, {"args": [[30], 20], "call": "max_missions([30], 20)", "out": "0"}], "tests": [[[40, 15, 30, 60], 90], [[50, 50], 100], [[30], 20], [[], 120], [[10, 20, 30], 0], [[120], 120], [[60, 30, 20, 10, 5], 120], [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 120], [[7, 7, 7, 7, 7], 20], [[100, 25, 25, 25, 25], 99], [[25, 25, 25, 25, 100], 101]]}]}</script>
+<script type="text/plain" id="judgepy">import json, io, sys, copy, math, traceback
+
+_LINE_LIMIT = 1_000_000
+_FNAME = "<あなたのコード>"
+
+
+class _TLE(Exception):
+    pass
+
+
+def _fmt(v):
+    if isinstance(v, bool) or v is None:
+        return repr(v)
+    if isinstance(v, float):
+        if v != v or v in (float("inf"), float("-inf")):
+            return repr(v)
+        r = round(v, 6)
+        if r == int(r) and abs(r) < 1e15:
+            return str(int(r)) if r != 0 else "0"
+        return repr(r)
+    if isinstance(v, str):
+        return '"' + v.replace('"', '\\"') + '"'
+    if isinstance(v, list):
+        return "[" + ", ".join(_fmt(x) for x in v) + "]"
+    if isinstance(v, tuple):
+        return "(" + ", ".join(_fmt(x) for x in v) + ("," if len(v) == 1 else "") + ")"
+    return repr(v)
+
+
+def _eq(a, b):
+    if isinstance(b, bool):
+        return isinstance(a, bool) and a == b
+    if isinstance(b, (int, float)):
+        if isinstance(a, bool) or not isinstance(a, (int, float)):
+            return False
+        if a != a:
+            return False
+        return abs(a - b) <= 1e-6 * max(1.0, abs(b))
+    if isinstance(b, str):
+        return isinstance(a, str) and a == b
+    if isinstance(b, (list, tuple)):
+        return isinstance(a, (list, tuple)) and len(a) == len(b) and all(_eq(x, y) for x, y in zip(a, b))
+    return a == b
+
+
+def _err_text():
+    et, ev, tb = sys.exc_info()
+    if et is _TLE:
+        return "実行時間が長すぎます（無限ループになっていませんか？）"
+    if issubclass(et, SyntaxError):
+        txt = (ev.text or "").strip()
+        return f"{ev.lineno}行目: 文法エラー（{ev.msg}）\n  {txt}\n※ コロン「:」の付け忘れ、カッコの閉じ忘れ、インデント（字下げ）のずれがないか確認しましょう"
+    lines = []
+    for fs in traceback.extract_tb(tb):
+        if fs.filename == _FNAME:
+            lines.append(f"  {fs.lineno}行目: {fs.line or ''}")
+    msg = "".join(traceback.format_exception_only(et, ev)).strip()
+    return ("\n".join(lines[-3:]) + "\n" if lines else "") + msg
+
+
+def _run_limited(fn, *args):
+    count = [0]
+
+    def tracer(frame, event, arg):
+        if event == "line":
+            count[0] += 1
+            if count[0] > _LINE_LIMIT:
+                raise _TLE()
+        return tracer
+
+    sys.settrace(tracer)
+    try:
+        return fn(*args)
+    finally:
+        sys.settrace(None)
+
+
+def _judge(p, out, res):
+    fname = p["fname"]
+    ns = {"__name__": "__student__"}
+    try:
+        code = compile(p["code"], _FNAME, "exec")
+        _run_limited(exec, code, ns)
+    except _TLE:
+        res["compile"] = "実行時間が長すぎます（関数の外で無限ループになっていませんか？）"
+        return
+    except BaseException:
+        res["compile"] = _err_text()
+        return
+    f = ns.get(fname)
+    if not callable(f):
+        res["compile"] = f"関数 {fname} が見つかりません。def {fname}(...): の名前をまちがえていませんか？"
+        return
+    rns = {"__name__": "__ref__"}
+    exec(p["ref"], rns)
+    rf = rns[fname]
+    stop = False
+    for args in p["tests"]:
+        exp = rf(*copy.deepcopy(args))
+        if stop:
+            res["cases"].append({"args": ", ".join(_fmt(a) for a in args), "exp": _fmt(exp), "status": "SKIP"})
+            continue
+        case = {"args": ", ".join(_fmt(a) for a in args), "exp": _fmt(exp)}
+        mark = len(out.getvalue())
+        try:
+            got = _run_limited(f, *copy.deepcopy(args))
+            case["got"] = _fmt(got)
+            case["status"] = "AC" if _eq(got, exp) else "WA"
+        except _TLE:
+            case["status"] = "TLE"
+            case["err"] = _err_text()
+            stop = True
+        except BaseException:
+            case["status"] = "RE"
+            case["err"] = _err_text()
+        case["out"] = out.getvalue()[mark:mark + 2000]
+        res["cases"].append(case)
+
+
+def judge(payload_json):
+    p = json.loads(payload_json)
+    out = io.StringIO()
+    res = {"compile": None, "cases": [], "stdout": ""}
+    old = sys.stdout
+    sys.stdout = out
+    try:
+        _judge(p, out, res)
+    finally:
+        sys.stdout = old
+    res["stdout"] = out.getvalue()[:4000]
+    return json.dumps(res, ensure_ascii=False)
+</script>
+<script>
+(function () {
+  const DATA = JSON.parse(document.getElementById('data').textContent);
+  const JUDGE_PY = document.getElementById('judgepy').textContent;
+  const PROBS = DATA.problems;
+  const COACH = location.hash === '#coach';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+  /* ---------- storage (per viewer, optional) ---------- */
+  const KEY = 'wrocoderjr:v1:';
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(KEY + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} },
+  };
+  let status = store.get('status', {});
+  let current = null;
+
+  /* ---------- engine ---------- */
+  const WORKER_SRC = `
+let py = null;
+self.onmessage = async (e) => {
+  const m = e.data;
+  if (m.type === 'init') {
+    try {
+      importScripts(m.base + 'pyodide.js');
+      py = await loadPyodide({ indexURL: m.base, stdLibURL: m.base + 'python_stdlib.wasm' });
+      py.runPython(m.judge);
+      self.postMessage({ type: 'ready' });
+    } catch (err) { self.postMessage({ type: 'fail', error: String((err && err.message) || err) }); }
+  } else if (m.type === 'run') {
+    try {
+      py.globals.set('PAYLOAD', m.payload);
+      self.postMessage({ type: 'result', id: m.id, result: py.runPython('judge(PAYLOAD)') });
+    } catch (err) { self.postMessage({ type: 'result', id: m.id, error: String((err && err.message) || err) }); }
+  }
+};`;
+  const Engine = {
+    state: 'loading', mode: null, worker: null, py: null, seq: 0, waiters: {},
+    base: new URL('pyodide/', location.href.split('#')[0]).href,
+    setState(s, text) { this.state = s; $('engine').dataset.s = s; $('engineText').textContent = text; updateButtons(); },
+    async start() {
+      this.setState('loading', 'Python を準備中…');
+      try { await this.startWorker(); }
+      catch (e1) {
+        console.warn('worker engine failed:', e1);
+        try { await this.startMain(); }
+        catch (e2) { console.error('main engine failed:', e2); this.setState('fail', 'Python を起動できません'); showFailPanel(String(e2 && e2.message || e2)); return; }
+      }
+      this.setState('ready', 'Python 準備OK');
+    },
+    startWorker() {
+      return new Promise((resolve, reject) => {
+        let w;
+        try { w = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: 'text/javascript' }))); }
+        catch (e) { reject(e); return; }
+        const t = setTimeout(() => { w.terminate(); reject(new Error('timeout')); }, 90000);
+        w.onmessage = (ev) => {
+          const m = ev.data;
+          if (m.type === 'ready') {
+            clearTimeout(t); this.worker = w; this.mode = 'worker';
+            w.onmessage = (e2) => { const r = e2.data; const fn = this.waiters[r.id]; if (fn) { delete this.waiters[r.id]; fn(r); } };
+            resolve();
+          } else if (m.type === 'fail') { clearTimeout(t); w.terminate(); reject(new Error(m.error)); }
+        };
+        w.onerror = (ev) => { clearTimeout(t); w.terminate(); reject(new Error(ev.message || 'worker error')); };
+        w.postMessage({ type: 'init', base: this.base, judge: JUDGE_PY });
+      });
+    },
+    startMain() {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = this.base + 'pyodide.js';
+        s.onload = async () => {
+          try { this.py = await loadPyodide({ indexURL: this.base, stdLibURL: this.base + 'python_stdlib.wasm' }); this.py.runPython(JUDGE_PY); this.mode = 'main'; resolve(); }
+          catch (e) { reject(e); }
+        };
+        s.onerror = () => reject(new Error('pyodide.js を読み込めませんでした'));
+        document.head.appendChild(s);
+      });
+    },
+    run(payload) {
+      if (this.mode === 'main') {
+        return new Promise((resolve) => setTimeout(() => {
+          try { this.py.globals.set('PAYLOAD', payload); resolve(JSON.parse(this.py.runPython('judge(PAYLOAD)'))); }
+          catch (e) { resolve({ fatal: String(e && e.message || e) }); }
+        }, 30));
+      }
+      return new Promise((resolve) => {
+        const id = ++this.seq;
+        const t = setTimeout(() => {
+          delete this.waiters[id];
+          this.worker.terminate(); this.worker = null;
+          resolve({ fatal: '時間がかかりすぎたため採点を止めました。Python を再起動しています。' });
+          this.start();
+        }, 30000);
+        this.waiters[id] = (r) => { clearTimeout(t); resolve(r.error ? { fatal: r.error } : JSON.parse(r.result)); };
+        this.worker.postMessage({ type: 'run', id, payload });
+      });
+    },
+  };
+
+  /* ---------- offline script ---------- */
+  function offlineScript(p, code) {
+    const payload = JSON.stringify({ code, fname: p.func, ref: p.ref, tests: p.tests });
+    return '# WRO Coder Jr. ' + p.id + ' 「' + p.title + '」 オフライン採点用\n' +
+      '# Thonny や IDLE で実行すると、あなたのコードを全テストケースで採点します。\n\n' +
+      JUDGE_PY + '\n\n' +
+      '_r = json.loads(judge(' + JSON.stringify(payload) + '))\n' +
+      'if _r["compile"]:\n' +
+      '    print("エラー:", _r["compile"])\n' +
+      'else:\n' +
+      '    for _i, _c in enumerate(_r["cases"], 1):\n' +
+      '        print(f\'{_i:2d} {_c["status"]:4s} ' + p.func + '({_c["args"]})  期待: {_c["exp"]}  あなた: {_c.get("got", _c.get("err", ""))}\')\n' +
+      '    _ok = sum(_c["status"] == "AC" for _c in _r["cases"])\n' +
+      '    print(f\'{_ok} / {len(_r["cases"])} ケース正解\')\n';
+  }
+  async function copyText(text, btn) {
+    try { await navigator.clipboard.writeText(text); flash(btn, 'コピーしました'); }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {}
+      ta.remove(); flash(btn, ok ? 'コピーしました' : 'コピーできませんでした');
+    }
+  }
+  function flash(btn, msg) { const old = btn.textContent; btn.textContent = msg; setTimeout(() => { btn.textContent = old; }, 1600); }
+  function showFailPanel(msg) {
+    const fp = $('failPanel');
+    fp.hidden = false;
+    fp.className = 'fail-panel';
+    fp.innerHTML = '<p><b>このブラウザでは Python を起動できませんでした。</b> 問題は読めます。Thonny や IDLE があれば、下のボタンでコピーしたコードを貼り付けて実行すると採点できます。</p>' +
+      '<button class="btn small" type="button" id="btnOffline2">オフライン採点用コードをコピー</button><p class="note">' + esc(msg) + '</p>';
+    $('btnOffline2').onclick = (e) => copyText(offlineScript(current, $('code').value), e.currentTarget);
+  }
+
+  /* ---------- nav ---------- */
+  function secColor(sec) { return 'var(--s' + sec + ')'; }
+  function statusPill(id) {
+    const s = status[id];
+    if (s === 'AC') return '<span class="pill s-AC">AC</span>';
+    if (s) return '<span class="pill s-WA">挑戦中</span>';
+    return '<span class="pill" style="color:var(--muted)">' + PROBS.find((p) => p.id === id).points + '</span>';
+  }
+  function renderNav() {
+    let h = '';
+    let last = null;
+    for (const p of PROBS) {
+      if (p.sec !== last) {
+        last = p.sec;
+        h += '<div class="sec-h"><i style="background:' + secColor(p.sec) + '"></i>' + p.sec + '　' + esc(DATA.sections[p.sec]) + '</div>';
+      }
+      h += '<button class="p-link" type="button" data-id="' + p.id + '"' + (current && current.id === p.id ? ' aria-current="true"' : '') + '>' +
+        '<span class="pid">' + p.id + '</span><span class="pt">' + esc(p.title) + '</span>' + statusPill(p.id) + '</button>';
+    }
+    $('nav').innerHTML = h;
+    $('nav').querySelectorAll('.p-link').forEach((b) => b.addEventListener('click', () => open(b.dataset.id, true)));
+    let o = '';
+    last = null;
+    for (const p of PROBS) {
+      if (p.sec !== last) { if (last) o += '</optgroup>'; last = p.sec; o += '<optgroup label="' + p.sec + '　' + esc(DATA.sections[p.sec]) + '">'; }
+      o += '<option value="' + p.id + '"' + (current && current.id === p.id ? ' selected' : '') + '>' + p.id + '　' + esc(p.title) + (status[p.id] === 'AC' ? '　✓AC' : '') + '</option>';
+    }
+    $('pick').innerHTML = o + '</optgroup>';
+    const ac = PROBS.filter((p) => status[p.id] === 'AC');
+    $('acCount').textContent = ac.length;
+    $('acTotal').textContent = '/ ' + PROBS.length + ' 問 AC';
+    $('ptCount').textContent = ac.reduce((s, p) => s + p.points, 0);
+  }
+  $('pick').addEventListener('change', (e) => open(e.target.value, true));
+
+  /* ---------- statement ---------- */
+  function template(p) {
+    if (p.starter) return p.starter;
+    let head = '';
+    if (/^import math/m.test(p.ref)) head = 'import math\n\n';
+    if (/^from collections/m.test(p.ref)) head = 'from collections import deque\n\n';
+    return head + p.sig + '\n    # ここにプログラムを書こう\n    return 0\n';
+  }
+  function renderStatement(p) {
+    const samples = p.samples.map((s, i) =>
+      '<div class="sample"><div><div class="lab">入力例 ' + (i + 1) + '</div><pre>' + esc(s.call) + '</pre></div>' +
+      '<div><div class="lab">返り値の例 ' + (i + 1) + '</div><pre>' + esc(s.out) + '</pre></div></div>').join('');
+    const showRef = COACH || status[p.id] === 'AC';
+    $('stmt').innerHTML =
+      '<div class="p-head"><span class="p-badge" style="background:' + secColor(p.sec) + '">' + p.id + '</span>' +
+      '<div style="min-width:0"><h2>' + esc(p.title) + '</h2><div class="p-sub"><span>' + esc(DATA.sections[p.sec]) + '</span><span>配点 <b>' + p.points + '</b> 点</span>' +
+      (status[p.id] === 'AC' ? '<span class="pill s-AC">AC済み</span>' : '') + '</div></div></div>' +
+      '<h3>問題文</h3>' + p.statement.replace(/<table class="tbl">([\s\S]*?)<\/table>/, '<div class="tbl-wrap"><table class="tbl">$1</table></div>') +
+      '<h3>作る関数</h3><code class="sig">' + esc(p.sig) + '</code>' +
+      '<h3>制約</h3><ul class="cons">' + p.constraints.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul>' +
+      '<p class="note">小数の答えは、正しい値との誤差が 0.000001 以下なら正解です。リストの答えはタプルで返しても正解です。</p>' +
+      '<h3>入出力例</h3><div class="samples">' + samples + '</div>' +
+      '<details class="fold"><summary>ヒント</summary><div><p>' + p.hint + '</p></div></details>' +
+      '<details class="fold"><summary>大会ではこう使う</summary><div><pre>' + esc(p.usage) + '</pre><p class="note">Pybricks を使ったイメージです。left・right（モーター）、sensor（カラーセンサー）、hub は A1 のように準備してあるものとします。ポートは自分のロボットに合わせて変えよう。</p></div></details>' +
+      (showRef ? '<details class="fold ref-box"><summary>模範解答' + (COACH ? '（コーチ表示）' : '') + '</summary><div><pre>' + esc(p.ref) + '</pre><p class="note">ACしたら自分のコードと比べてみよう。書き方は一つではありません。</p></div></details>' : '');
+  }
+
+  /* ---------- editor ---------- */
+  const ta = $('code');
+  function syncGutter() {
+    const n = ta.value.split('\n').length;
+    let s = '';
+    for (let i = 1; i <= n; i++) s += i + '\n';
+    $('gutter').textContent = s;
+    $('gutter').scrollTop = ta.scrollTop;
+  }
+  let saveTimer = null;
+  ta.addEventListener('input', () => {
+    syncGutter();
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => current && store.set('code:' + current.id, ta.value), 300);
+  });
+  ta.addEventListener('scroll', () => { $('gutter').scrollTop = ta.scrollTop; });
+  let escArmed = false;
+  function replaceRange(start, end, text, selStart, selEnd) {
+    ta.setRangeText(text, start, end, 'end');
+    if (selStart != null) ta.setSelectionRange(selStart, selEnd);
+    ta.dispatchEvent(new Event('input'));
+  }
+  ta.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { escArmed = true; return; }
+    if (e.key === 'Tab') {
+      if (escArmed) { escArmed = false; return; }
+      e.preventDefault();
+      const v = ta.value, s = ta.selectionStart, en = ta.selectionEnd;
+      const ls = v.lastIndexOf('\n', s - 1) + 1;
+      if (e.shiftKey || s !== en) {
+        let le = v.indexOf('\n', en - (en > s && v[en - 1] === '\n' ? 1 : 0)); if (le === -1) le = v.length;
+        const block = v.slice(ls, le).split('\n');
+        const out = block.map((l) => e.shiftKey ? l.replace(/^ {1,4}/, '') : '    ' + l).join('\n');
+        replaceRange(ls, le, out, ls, ls + out.length);
+      } else {
+        replaceRange(s, en, '    ');
+      }
+      return;
+    }
+    escArmed = false;
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); submit(false); return; }
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      const v = ta.value, s = ta.selectionStart;
+      const ls = v.lastIndexOf('\n', s - 1) + 1;
+      const line = v.slice(ls, s);
+      let ind = line.match(/^ */)[0];
+      if (/:\s*(#.*)?$/.test(line)) ind += '    ';
+      replaceRange(s, ta.selectionEnd, '\n' + ind);
+      return;
+    }
+    if (e.key === 'Backspace' && ta.selectionStart === ta.selectionEnd) {
+      const v = ta.value, s = ta.selectionStart;
+      const ls = v.lastIndexOf('\n', s - 1) + 1;
+      const before = v.slice(ls, s);
+      if (before.length > 0 && /^ +$/.test(before)) {
+        e.preventDefault();
+        const cut = before.length % 4 === 0 ? 4 : before.length % 4;
+        replaceRange(s - cut, s, '');
+      }
+    }
+  });
+  $('btnReset').addEventListener('click', () => {
+    if ($('btnReset').dataset.armed) {
+      delete $('btnReset').dataset.armed;
+      ta.value = template(current); ta.dispatchEvent(new Event('input'));
+      $('btnReset').textContent = 'はじめの形に戻す';
+    } else {
+      $('btnReset').dataset.armed = '1';
+      $('btnReset').textContent = 'もう一度押すと消えます';
+      setTimeout(() => { if ($('btnReset').dataset.armed) { delete $('btnReset').dataset.armed; $('btnReset').textContent = 'はじめの形に戻す'; } }, 3000);
+    }
+  });
+
+  /* ---------- judging ---------- */
+  let busy = false;
+  function updateButtons() {
+    const ok = Engine.state === 'ready' && !busy;
+    $('btnSample').disabled = !ok;
+    $('btnSubmit').disabled = !ok;
+  }
+  const NAMES = { AC: '正解', WA: '不正解', RE: '実行時エラー', TLE: '時間切れ', CE: 'エラー', SKIP: '未実行' };
+  async function submit(sampleOnly) {
+    if (Engine.state !== 'ready' || busy) return;
+    const p = current;
+    busy = true; updateButtons();
+    $('result').innerHTML = '<p class="empty">採点中…</p>';
+    const tests = sampleOnly ? p.samples.map((s) => s.args) : p.tests;
+    const r = await Engine.run(JSON.stringify({ code: ta.value, fname: p.func, ref: p.ref, tests }));
+    busy = false; updateButtons();
+    if (current !== p) return;
+    renderResult(p, r, sampleOnly);
+  }
+  function renderResult(p, r, sampleOnly) {
+    if (r.fatal) { $('result').innerHTML = '<div class="verdict"><span class="big s-CE">ERR</span></div><pre class="errbox">' + esc(r.fatal) + '</pre>'; return; }
+    if (r.compile) {
+      $('result').innerHTML = '<div class="verdict"><span class="big s-CE">CE</span><div class="what">コードを実行できませんでした<small>エラーの内容を読んで直してみよう</small></div></div><pre class="errbox">' + esc(r.compile) + '</pre>' +
+        (r.stdout ? '<details class="fold"><summary>print の出力</summary><div><pre>' + esc(r.stdout) + '</pre></div></details>' : '');
+      if (!sampleOnly && status[p.id] !== 'AC') { status[p.id] = 'TRY'; store.set('status', status); renderNav(); }
+      return;
+    }
+    const cases = r.cases;
+    const nAC = cases.filter((c) => c.status === 'AC').length;
+    const order = ['TLE', 'RE', 'WA'];
+    let overall = 'AC';
+    for (const s of order) if (cases.some((c) => c.status === s)) { overall = s; break; }
+    const nSample = p.samples.length;
+    let firstHiddenBad = -1;
+    cases.forEach((c, i) => { if (firstHiddenBad < 0 && i >= nSample && c.status !== 'AC' && c.status !== 'SKIP') firstHiddenBad = i; });
+    const rows = cases.map((c, i) => {
+      const isSample = i < nSample;
+      const name = isSample ? 'sample_' + (i + 1) : 'test_' + String(i - nSample + 1).padStart(2, '0');
+      const bad = c.status !== 'AC' && c.status !== 'SKIP';
+      const showArgs = isSample || i === firstHiddenBad || COACH;
+      const args = showArgs ? esc(p.func + '(' + c.args + ')') : '<span class="hidden-args">非公開</span>';
+      const exp = showArgs ? esc(c.exp) : '<span class="hidden-args">—</span>';
+      let got = c.got != null ? esc(c.got) : '';
+      if (c.err) got += '<div class="case-detail">' + esc(c.err) + '</div>';
+      if (c.out && bad) got += '<div class="case-detail">print: ' + esc(c.out.trim()) + '</div>';
+      return '<tr' + (bad ? ' class="bad"' : '') + '><td class="nm">' + name + '</td><td><span class="pill s-' + c.status + '">' + c.status + '</span></td><td>' + args + '</td><td>' + exp + '</td><td>' + (c.status === 'SKIP' ? '' : got) + '</td></tr>';
+    }).join('');
+    const label = sampleOnly ? 'サンプル ' + nAC + ' / ' + cases.length + ' 正解' : nAC + ' / ' + cases.length + ' ケース正解';
+    let sub = '';
+    if (overall === 'AC') sub = sampleOnly ? 'サンプルは全部正解。「提出する」で非公開のケースも試そう' : 'おめでとう！ 模範解答が見られるようになりました';
+    else if (!sampleOnly && firstHiddenBad >= 0) sub = '最初にまちがえた非公開ケースだけ、入力を表示しています';
+    else sub = 'オレンジの行を見て、どこが違うか考えてみよう';
+    $('result').innerHTML =
+      '<div class="verdict"><span class="big s-' + overall + '">' + overall + '</span><div class="what">' + NAMES[overall] + '　' + label + '<small>' + sub + '</small></div>' +
+      '<button class="btn small" type="button" id="btnOffline" style="margin-left:auto">オフライン採点用コードをコピー</button></div>' +
+      '<div class="cases-wrap"><table class="cases"><thead><tr><th>ケース</th><th>結果</th><th>入力</th><th>正しい答え</th><th>あなたの答え</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      (r.stdout ? '<details class="fold"><summary>print の出力（すべて）</summary><div><pre>' + esc(r.stdout) + '</pre></div></details>' : '');
+    $('btnOffline').onclick = (e) => copyText(offlineScript(p, ta.value), e.currentTarget);
+    if (!sampleOnly) {
+      if (overall === 'AC') status[p.id] = 'AC';
+      else if (status[p.id] !== 'AC') status[p.id] = 'TRY';
+      store.set('status', status);
+      renderNav();
+      if (overall === 'AC') renderStatement(p);
+    }
+  }
+  $('btnSample').addEventListener('click', () => submit(true));
+  $('btnSubmit').addEventListener('click', () => submit(false));
+
+  /* ---------- open problem ---------- */
+  function open(id, scroll) {
+    const p = PROBS.find((q) => q.id === id) || PROBS[0];
+    if (current && ta.value) store.set('code:' + current.id, ta.value);
+    current = p;
+    store.set('last', p.id);
+    renderStatement(p);
+    renderNav();
+    ta.value = store.get('code:' + p.id, null) || template(p);
+    ta.scrollTop = 0;
+    syncGutter();
+    $('result').innerHTML = '<p class="empty">コードを書いたら「サンプルで試す」で確認し、「提出する」で全部のテストケースを採点します。</p>';
+    if (scroll && window.innerWidth < 1320) $('stmt').scrollIntoView({ block: 'start' });
+  }
+
+  const hashId = location.hash.slice(1).toUpperCase();
+  open(PROBS.some((p) => p.id === hashId) ? hashId : store.get('last', 'A1'), false);
+  Engine.start();
+})();
+</script>
+
+</body></html>
